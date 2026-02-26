@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Obesity Prediction</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ---------------- Body Styling ---------------- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #a1c4fd, #c2e9fb); /* pastel gradient */
+            min-height: 100vh;
+        }
+
+        /* ---------------- Heading Styling ---------------- */
+        h1 {
+            text-align: center;              /* Center horizontally */
+            margin: 30px 0 20px 0;           /* Space from top and bottom */
+            font-family: 'Pacifico', cursive; /* Optional stylish font */
+            font-size: 48px;                 /* Adjust size as needed */
+            color: #333;                     /* Text color */
+        }
+
+        /* ---------------- Form Styling ---------------- */
+        form {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 35px 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 700px;
+            max-width: 95%;
+            margin: 0 auto; /* Center the form horizontally */
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        input[type="submit"] {
+            background: linear-gradient(45deg, #ff6f91, #ff9472);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(45deg, #ff9472, #f9f586);
+        }
+
+        small {
+            display: block;
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+    </style>
+
+
+</head>
+
+
+
+
+<body>
+<h1>OBESITY_PREDICTION</h1>
+
+<form action="/predict" method="post">
+
+Age:
+<input type="number" step="1" name="Age" required>
+<br>
+<small>Enter your age in completed years (e.g., 22)</small>
+<br><br>
+
+<label>Height (cm):</label>
+        <input type="number" name="Height" step="0.1" required><br><br>
+
+        <label>Weight (kg):</label>
+        <input type="number" name="Weight" step="0.1" required><br><br>
+
+Gender:
+<select name="Gender">
+    <option value="0">Female</option>
+    <option value="1">Male</option>
+</select>
+<br>
+<small>Select your biological gender</small>
+<br><br>
+
+Family History:
+<select name="family_history_with_overweight">
+    <option value="0">No</option>
+    <option value="1">Yes</option>
+</select>
+<br>
+<small>Choose Yes if any close family member has overweight/obesity</small>
+<br><br>
+
+FAVC:
+<select name="FAVC">
+    <option value="0">No</option>
+    <option value="1">Yes</option>
+</select>
+<br>
+<small>Frequent consumption of high-calorie food (fast food, fried food)</small>
+<br><br>
+
+FCVC:
+<input type="number" name="FCVC" required>
+<br>
+<small>Vegetable consumption: 1 = rarely, 2 = sometimes, 3 = always</small>
+<br><br>
+
+NCP:
+<input type="number" name="NCP" required>
+<br>
+<small>Number of main meals per day (usually 1 to 4)</small>
+<br><br>
+
+CAEC:
+<select name="CAEC">
+    <option value="0">No</option>
+    <option value="1">Sometimes</option>
+    <option value="2">Frequently</option>
+    <option value="3">Always</option>
+</select>
+<br>
+<small>Consumption of food between meals (snacking)</small>
+<br><br>
+
+SMOKE:
+<select name="SMOKE">
+    <option value="0">No</option>
+    <option value="1">Yes</option>
+</select>
+<br>
+<small>Select Yes if you smoke</small>
+<br><br>
+
+CH2O:
+<input type="number" name="CH2O" required>
+<br>
+<small>Daily water intake: 1 = &lt;1L, 2 = 1–2L, 3 = &gt;2L</small>
+<br><br>
+
+SCC:
+<select name="SCC">
+    <option value="0">No</option>
+    <option value="1">Yes</option>
+</select>
+<br>
+<small>Do you monitor your calorie intake?</small>
+<br><br>
+
+FAF:
+<input type="number" name="FAF" required>
+<br>
+<small>Physical activity per week: 0 = none, 1 = low, 2 = moderate, 3 = high</small>
+<br><br>
+
+TUE:
+<input type="number" name="TUE" required>
+<br>
+<small>Time using technology per day: 0 = very low, 3 = very high</small>
+<br><br>
+
+CALC:
+<select name="CALC">
+    <option value="0">No</option>
+    <option value="1">Sometimes</option>
+    <option value="2">Frequently</option>
+    <option value="3">Always</option>
+</select>
+<br>
+<small>Alcohol consumption frequency</small>
+<br><br>
+
+Transport:
+<select name="MTRANS">
+    <option value="Automobile">Automobile</option>
+    <option value="Bike">Bike</option>
+    <option value="Motorbike">Motorbike</option>
+    <option value="Public_Transportation">Public Transportation</option>
+    <option value="Walking">Walking</option>
+</select>
+<br>
+<small>Your primary daily mode of transportation</small>
+<br><br>
+
+<input type="submit" value="Predict">
+
+</form>
+</body>
+</html>
